@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+    background: transparent;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+#box {
+    display: none;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 12px;
+}
+</style>
+</head>
+<body>
+
+<div id="box">
+    <h2 id="user"></h2>
+    <p id="amount"></p>
+    <p id="text"></p>
+</div>
+
+<script>
+const API = "https://YOUR-RENDER-APP.onrender.com/donation";
+
+async function check() {
+    const r = await fetch(API);
+    const d = await r.json();
+    if (!d) return;
+
+    document.getElementById("user").innerText = d.user;
+    document.getElementById("amount").innerText = `⭐ ${d.stars}`;
+    document.getElementById("text").innerText = d.text;
+
+    const box = document.getElementById("box");
+    box.style.display = "block";
+    setTimeout(() => box.style.display = "none", 7000);
+}
+
+setInterval(check, 2000);
+</script>
+
+</body>
+</html>
